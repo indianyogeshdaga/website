@@ -61,6 +61,7 @@ function ensureCsvFile() {
       "response",
       "email",
       "mobile",
+      "topics",
       "name",
       "role",
       "consent",
@@ -75,6 +76,9 @@ function normalizeSubmission(payload) {
     response: String(payload.response || "").trim(),
     email: String(payload.email || "").trim(),
     mobile: String(payload.mobile || "").trim(),
+    topics: Array.isArray(payload.topics)
+      ? payload.topics.map((topic) => String(topic).trim()).filter(Boolean)
+      : [],
     name: String(payload.name || "").trim(),
     role: String(payload.role || "").trim(),
     consent: payload.consent === true,
@@ -106,6 +110,7 @@ function appendSubmission(submission) {
     submission.response,
     submission.email,
     submission.mobile,
+    submission.topics.join("; "),
     submission.name,
     submission.role,
     submission.consent ? "yes" : "no",

@@ -6,17 +6,21 @@
     <title>Practice Data Skills - Coming Soon</title>
     <style>
       :root {
-        --bg: #f7faf9;
+        --bg: #f6fbff;
         --surface: #ffffff;
-        --text: #17211d;
-        --muted: #5f6f68;
-        --border: #dce6e1;
-        --accent: #0f766e;
-        --accent-dark: #115e59;
-        --accent-soft: #d9f3ee;
+        --text: #102033;
+        --muted: #5d6f85;
+        --border: #dce8f2;
+        --accent: #0ea5e9;
+        --accent-dark: #0369a1;
+        --accent-soft: #dff5ff;
+        --coral: #fb7185;
+        --yellow: #facc15;
+        --green: #22c55e;
+        --ink: #172554;
         --danger: #b42318;
         --success: #147a3d;
-        --shadow: 0 18px 50px rgba(23, 33, 29, 0.08);
+        --shadow: 0 22px 60px rgba(16, 32, 51, 0.12);
       }
 
       * {
@@ -29,7 +33,10 @@
 
       body {
         margin: 0;
-        background: var(--bg);
+        background:
+          radial-gradient(circle at top left, rgba(14, 165, 233, 0.18), transparent 34rem),
+          radial-gradient(circle at 80% 10%, rgba(250, 204, 21, 0.22), transparent 24rem),
+          var(--bg);
         color: var(--text);
         font-family:
           Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
@@ -46,8 +53,8 @@
         position: sticky;
         top: 0;
         z-index: 10;
-        border-bottom: 1px solid rgba(220, 230, 225, 0.9);
-        background: rgba(247, 250, 249, 0.9);
+        border-bottom: 1px solid rgba(220, 232, 242, 0.9);
+        background: rgba(246, 251, 255, 0.88);
         backdrop-filter: blur(16px);
       }
 
@@ -74,7 +81,7 @@
         height: 36px;
         place-items: center;
         border-radius: 8px;
-        background: var(--accent);
+        background: linear-gradient(135deg, var(--accent), var(--coral));
         color: #ffffff;
         font-weight: 900;
       }
@@ -103,7 +110,7 @@
 
       .hero {
         display: grid;
-        grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+        grid-template-columns: minmax(0, 1fr) minmax(320px, 0.95fr);
         gap: 56px;
         align-items: center;
         min-height: calc(100vh - 69px);
@@ -127,7 +134,8 @@
         width: 10px;
         height: 10px;
         border-radius: 50%;
-        background: var(--accent);
+        background: var(--coral);
+        box-shadow: 0 0 0 6px rgba(251, 113, 133, 0.15);
       }
 
       h1,
@@ -140,9 +148,45 @@
       h1 {
         max-width: 780px;
         margin-bottom: 18px;
-        font-size: clamp(3rem, 9vw, 6.5rem);
+        font-size: clamp(3rem, 8vw, 5.8rem);
         line-height: 0.95;
         letter-spacing: 0;
+      }
+
+      .animated-title {
+        display: grid;
+        gap: 10px;
+      }
+
+      .title-gradient {
+        background: linear-gradient(135deg, var(--ink), var(--accent), var(--coral));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .typing-line {
+        display: inline-flex;
+        min-height: 1.2em;
+        align-items: center;
+        color: var(--accent-dark);
+        font-size: clamp(1.5rem, 4vw, 2.7rem);
+        font-weight: 900;
+      }
+
+      .typing-line::after {
+        content: "";
+        width: 3px;
+        height: 0.95em;
+        margin-left: 7px;
+        background: var(--coral);
+        animation: blink 850ms steps(1) infinite;
+      }
+
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
       }
 
       .hero-copy {
@@ -180,8 +224,9 @@
       }
 
       .button-primary {
-        background: var(--accent);
+        background: linear-gradient(135deg, var(--accent), var(--accent-dark));
         color: #ffffff;
+        box-shadow: 0 12px 28px rgba(14, 165, 233, 0.28);
       }
 
       .button-primary:hover {
@@ -195,11 +240,154 @@
       }
 
       .hero-panel {
+        position: relative;
+        overflow: hidden;
         border: 1px solid var(--border);
         border-radius: 8px;
-        background: var(--surface);
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.88)),
+          linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(251, 113, 133, 0.16));
         box-shadow: var(--shadow);
         padding: 28px;
+      }
+
+      .hero-panel::before {
+        content: "";
+        position: absolute;
+        inset: -80px -80px auto auto;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: rgba(250, 204, 21, 0.28);
+      }
+
+      .preview-window {
+        position: relative;
+        z-index: 1;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: #0f172a;
+        color: #e0f2fe;
+        overflow: hidden;
+      }
+
+      .preview-topbar {
+        display: flex;
+        gap: 7px;
+        padding: 12px;
+        background: #111827;
+      }
+
+      .preview-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--coral);
+      }
+
+      .preview-dot:nth-child(2) {
+        background: var(--yellow);
+      }
+
+      .preview-dot:nth-child(3) {
+        background: var(--green);
+      }
+
+      .preview-body {
+        display: grid;
+        gap: 16px;
+        padding: 18px;
+      }
+
+      .code-line {
+        height: 12px;
+        border-radius: 99px;
+        background: rgba(224, 242, 254, 0.2);
+      }
+
+      .code-line:nth-child(1) {
+        width: 78%;
+        background: rgba(14, 165, 233, 0.55);
+      }
+
+      .code-line:nth-child(2) {
+        width: 54%;
+      }
+
+      .code-line:nth-child(3) {
+        width: 88%;
+        background: rgba(251, 113, 133, 0.42);
+      }
+
+      .chart {
+        display: flex;
+        height: 110px;
+        align-items: end;
+        gap: 10px;
+        border-top: 1px solid rgba(224, 242, 254, 0.12);
+        padding-top: 18px;
+      }
+
+      .bar {
+        flex: 1;
+        min-width: 18px;
+        border-radius: 8px 8px 3px 3px;
+        background: linear-gradient(180deg, var(--yellow), var(--coral));
+        animation: grow 1.7s ease-in-out infinite alternate;
+      }
+
+      .bar:nth-child(2) {
+        height: 72%;
+        animation-delay: 120ms;
+      }
+
+      .bar:nth-child(3) {
+        height: 42%;
+        animation-delay: 240ms;
+      }
+
+      .bar:nth-child(4) {
+        height: 86%;
+        animation-delay: 360ms;
+      }
+
+      .bar:nth-child(5) {
+        height: 58%;
+        animation-delay: 480ms;
+      }
+
+      @keyframes grow {
+        from {
+          transform: scaleY(0.72);
+          transform-origin: bottom;
+        }
+        to {
+          transform: scaleY(1);
+          transform-origin: bottom;
+        }
+      }
+
+      .progress-track {
+        position: relative;
+        height: 10px;
+        overflow: hidden;
+        border-radius: 99px;
+        background: #dbeafe;
+      }
+
+      .progress-track span {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 62%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--accent), var(--green), var(--yellow));
+        animation: progressPulse 2.4s ease-in-out infinite;
+      }
+
+      @keyframes progressPulse {
+        50% {
+          width: 86%;
+        }
       }
 
       .panel-title {
@@ -214,6 +402,63 @@
         margin: 0;
         padding: 0;
         list-style: none;
+      }
+
+      .feature-section {
+        padding: 0 0 76px;
+      }
+
+      .section-heading {
+        max-width: 760px;
+        margin-bottom: 28px;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .feature-card {
+        min-height: 210px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        box-shadow: 0 14px 34px rgba(16, 32, 51, 0.08);
+        padding: 24px;
+      }
+
+      .feature-icon {
+        display: grid;
+        width: 46px;
+        height: 46px;
+        margin-bottom: 20px;
+        place-items: center;
+        border-radius: 8px;
+        color: #ffffff;
+        font-weight: 900;
+      }
+
+      .feature-card:nth-child(1) .feature-icon {
+        background: var(--accent);
+      }
+
+      .feature-card:nth-child(2) .feature-icon {
+        background: var(--coral);
+      }
+
+      .feature-card:nth-child(3) .feature-icon {
+        background: var(--green);
+      }
+
+      .feature-card h3 {
+        margin-bottom: 8px;
+        font-size: 1.18rem;
+      }
+
+      .feature-card p {
+        margin-bottom: 0;
+        color: var(--muted);
       }
 
       .practice-list li {
@@ -302,6 +547,38 @@
         background: var(--surface);
         box-shadow: var(--shadow);
         padding: 26px;
+      }
+
+      .topic-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .topic-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: auto;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: #f8fbff;
+        color: var(--text);
+        padding: 9px 12px;
+        cursor: pointer;
+        font-size: 0.92rem;
+        font-weight: 800;
+      }
+
+      .topic-chip input {
+        width: auto;
+        accent-color: var(--accent);
+      }
+
+      .microcopy {
+        margin: -4px 0 0;
+        color: var(--muted);
+        font-size: 0.92rem;
       }
 
       .form-grid {
@@ -440,6 +717,7 @@
         .hero,
         .about,
         .info-grid,
+        .feature-grid,
         .form-section,
         .footer-grid {
           grid-template-columns: 1fr;
@@ -508,10 +786,14 @@
       <section class="section hero" aria-labelledby="hero-title">
         <div>
           <p class="eyebrow">Practice-first learning</p>
-          <h1 id="hero-title">Coming Soon</h1>
+          <h1 class="animated-title" id="hero-title">
+            <span class="title-gradient">Coming Soon</span>
+            <span class="typing-line" id="typing-line">Practice SQL</span>
+          </h1>
           <p class="hero-copy">
-            A practice-first platform for learning data skills through
-            real-world exercises, projects, and guided workflows.
+            Learn data skills by doing. Practice SQL, analytics, dashboards,
+            and real-world data workflows through guided exercises built for
+            active learning.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#signup">Join the Waitlist</a>
@@ -520,22 +802,69 @@
         </div>
 
         <aside class="hero-panel" aria-label="Platform preview">
-          <p class="panel-title">We are building learning around the work people actually do.</p>
-          <ul class="practice-list">
-            <li>
-              <span class="check">✓</span>
-              <span>Practice with realistic data tasks instead of only watching lessons.</span>
-            </li>
-            <li>
-              <span class="check">✓</span>
-              <span>Build confidence through exercises, projects, and guided workflows.</span>
-            </li>
-            <li>
-              <span class="check">✓</span>
-              <span>Help us shape the product by sharing what makes learning difficult.</span>
-            </li>
-          </ul>
+          <p class="panel-title">A tiny preview of the practice-first experience.</p>
+          <div class="preview-window" aria-hidden="true">
+            <div class="preview-topbar">
+              <span class="preview-dot"></span>
+              <span class="preview-dot"></span>
+              <span class="preview-dot"></span>
+            </div>
+            <div class="preview-body">
+              <span class="code-line"></span>
+              <span class="code-line"></span>
+              <span class="code-line"></span>
+              <div class="chart">
+                <span class="bar" style="height: 64%"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+              </div>
+              <div class="progress-track"><span></span></div>
+            </div>
+          </div>
         </aside>
+      </section>
+
+      <section class="section feature-section" aria-labelledby="features-title">
+        <div class="section-heading">
+          <p class="eyebrow">What we are building</p>
+          <h2 id="features-title">Practice that feels closer to real work.</h2>
+          <p class="section-copy">
+            The first version will focus on realistic exercises, guided
+            projects, and clear skill paths for learners who want to build
+            confidence through repetition.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon">SQL</span>
+            <h3>Real-world practice</h3>
+            <p>
+              Work through tasks that look like the data questions people solve
+              in jobs, interviews, and projects.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon">01</span>
+            <h3>Guided projects</h3>
+            <p>
+              Move from small exercises to practical workflows with hints,
+              structure, and room to make mistakes.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon">UP</span>
+            <h3>Skill paths</h3>
+            <p>
+              Learn topics like SQL, Excel, Python, dashboards, and analytics in
+              a sequence that builds momentum.
+            </p>
+          </article>
+        </div>
       </section>
 
       <section class="content-band" id="about">
@@ -592,6 +921,36 @@
             ></textarea>
           </label>
 
+          <div>
+            <label>What would you like to practice?</label>
+            <div class="topic-chips" aria-label="Learning topics">
+              <label class="topic-chip">
+                <input name="topics" type="checkbox" value="SQL" />
+                SQL
+              </label>
+              <label class="topic-chip">
+                <input name="topics" type="checkbox" value="Excel" />
+                Excel
+              </label>
+              <label class="topic-chip">
+                <input name="topics" type="checkbox" value="Python" />
+                Python
+              </label>
+              <label class="topic-chip">
+                <input name="topics" type="checkbox" value="Dashboards" />
+                Dashboards
+              </label>
+              <label class="topic-chip">
+                <input name="topics" type="checkbox" value="Statistics" />
+                Statistics
+              </label>
+              <label class="topic-chip">
+                <input name="topics" type="checkbox" value="Interview practice" />
+                Interview practice
+              </label>
+            </div>
+          </div>
+
           <label>
             Email <span class="optional">optional if mobile is provided</span>
             <input name="email" type="email" placeholder="you@example.com" />
@@ -636,6 +995,8 @@
             <a href="#" aria-label="Privacy Policy placeholder">Privacy Policy</a>.
           </p>
 
+          <p class="microcopy">No spam. Just product updates and early access invites.</p>
+
           <div class="status" id="form-status" role="status" aria-live="polite"></div>
 
           <button class="button button-primary" type="submit">Join the Waitlist</button>
@@ -671,11 +1032,49 @@
     <script>
       const form = document.querySelector("#response-form");
       const statusBox = document.querySelector("#form-status");
+      const typingLine = document.querySelector("#typing-line");
+      const typingWords = [
+        "Practice SQL",
+        "Analyze Data",
+        "Build Dashboards",
+        "Solve Real Problems",
+        "Get Job-Ready",
+      ];
+      let wordIndex = 0;
+      let charIndex = 0;
+      let deleting = false;
 
       function showStatus(message, type) {
         statusBox.textContent = message;
         statusBox.className = `status show ${type}`;
       }
+
+      function animateTyping() {
+        const word = typingWords[wordIndex];
+
+        if (deleting) {
+          charIndex -= 1;
+        } else {
+          charIndex += 1;
+        }
+
+        typingLine.textContent = word.slice(0, charIndex);
+
+        if (!deleting && charIndex === word.length) {
+          deleting = true;
+          setTimeout(animateTyping, 1200);
+          return;
+        }
+
+        if (deleting && charIndex === 0) {
+          deleting = false;
+          wordIndex = (wordIndex + 1) % typingWords.length;
+        }
+
+        setTimeout(animateTyping, deleting ? 45 : 85);
+      }
+
+      animateTyping();
 
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -683,6 +1082,7 @@
         const submitButton = form.querySelector("button[type='submit']");
         const formData = new FormData(form);
         const payload = Object.fromEntries(formData.entries());
+        payload.topics = formData.getAll("topics");
         payload.consent = formData.get("consent") === "on";
 
         if (!payload.email && !payload.mobile) {
